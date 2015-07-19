@@ -949,7 +949,7 @@
             </xsl:for-each>
     </span>
     </xsl:if>
-
+        
     <!-- Other Title  Statement: Alternate Graphic Representation (MARC 880) -->
     <xsl:if test="$display880">
        <xsl:call-template name="m880Select">
@@ -972,22 +972,22 @@
             </xsl:for-each>
 	</span>
     </xsl:if>
-
-    <xsl:call-template name="host-item-entries">
-        <xsl:with-param name="UseControlNumber" select="$UseControlNumber"/>
-    </xsl:call-template>
-
         <!-- Ticket #27943 Added 592 to search results page -->
         <xsl:if test="marc:datafield[@tag=592]">
             <xsl:for-each select="marc:datafield[@tag=592]">
                 <span class="results_summary results_note">
                     <span class="label">Note: </span>
-                        <xsl:call-template name="subfieldSelect">
-                            <xsl:with-param name="codes">a</xsl:with-param>
-                        </xsl:call-template>
+                    <xsl:call-template name="subfieldSelect">
+                        <xsl:with-param name="codes">a</xsl:with-param>
+                    </xsl:call-template>
                 </span>
             </xsl:for-each>
         </xsl:if>
+
+    <xsl:call-template name="host-item-entries">
+        <xsl:with-param name="UseControlNumber" select="$UseControlNumber"/>
+    </xsl:call-template>
+
     <xsl:if test="marc:datafield[@tag=856]">
         <xsl:if test="marc:datafield[@tag=856]/marc:subfield[@code='u']">
         <span class="results_summary online_resources">

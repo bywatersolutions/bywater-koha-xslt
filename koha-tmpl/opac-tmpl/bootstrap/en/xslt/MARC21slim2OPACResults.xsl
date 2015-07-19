@@ -689,6 +689,8 @@
                     </xsl:call-template>
             </xsl:for-each>
 	</div>
+
+        
     </xsl:if>
 
 <xsl:if test="$DisplayOPACiconsXSLT!='0'">
@@ -1175,6 +1177,17 @@
             </xsl:for-each>
 	</div>
     </xsl:if>
+        <!-- Ticket #27943 Added 592 to search results page -->
+        <xsl:if test="marc:datafield[@tag=592]">
+            <xsl:for-each select="marc:datafield[@tag=592]">
+                <span class="results_summary results_note">
+                    <span class="label">Note: </span>
+                    <xsl:call-template name="subfieldSelect">
+                        <xsl:with-param name="codes">a</xsl:with-param>
+                    </xsl:call-template>
+                </span>
+            </xsl:for-each>
+        </xsl:if>
 
     <xsl:call-template name="host-item-entries">
         <xsl:with-param name="UseControlNumber" select="$UseControlNumber"/>
@@ -1187,17 +1200,6 @@
     </xsl:call-template>
 
         
-        <!-- Ticket #27943 Added 592 to search results page -->
-        <xsl:if test="marc:datafield[@tag=592]">
-            <xsl:for-each select="marc:datafield[@tag=592]">
-                <span class="results_summary results_note">
-                    <span class="label">Note: </span>
-                    <xsl:call-template name="subfieldSelect">
-                        <xsl:with-param name="codes">a</xsl:with-param>
-                    </xsl:call-template>
-                </span>
-            </xsl:for-each>
-        </xsl:if>
         
     <xsl:if test="marc:datafield[@tag=856]">
         <xsl:if test="marc:datafield[@tag=856]/marc:subfield[@code='u']">
