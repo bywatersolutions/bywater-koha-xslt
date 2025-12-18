@@ -279,6 +279,7 @@
                                         [% END %]
                                     [% ELSIF ( loopro.module == 'CATALOGUING' ) %]
                                         [% IF ( loopro.info.substr(0, 4) == 'item' ) %]
+                                            Barcode:<span class="barcode">[% loopro.barcode | html %]</span></br>
                                             <a
                                                 href="/cgi-bin/koha/catalogue/moredetail.pl?item=[% loopro.object | uri %]&amp;biblionumber=[% loopro.biblionumber | uri %]&amp;bi=[% loopro.biblioitemnumber | uri %]#item[% loopro.object | uri %]"
                                                 >Item [% loopro.object | html %]</a
