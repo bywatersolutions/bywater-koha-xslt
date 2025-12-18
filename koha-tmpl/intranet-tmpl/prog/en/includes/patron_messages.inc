@@ -5,7 +5,7 @@
 [% SET return_claims = patron.return_claims %]
 [% SET logged_in_branchcode = Branches.GetLoggedInBranchcode() %]
 
-[% IF ( has_modifications || warndeparture || returnbeforeexpiry || expired || patron.gonenoaddress || patron.lost || userdebarred || odues || ( return_claims.count > ClaimReturnedWarningThreshold ) || age_limitations || limited_category || charges || charges_guarantors_guarantees || charges_guarantees || credits || patron.account_locked ) %]
+[% IF ( has_modifications || warndeparture || returnbeforeexpiry || expired || patron.gonenoaddress || patron.lost || userdebarred || odues || ( return_claims.count > ClaimReturnedWarningThreshold ) || age_limitations || limited_category || account_balance || charges || charges_guarantors_guarantees || charges_guarantees || credits || patron.account_locked ) %]
     <h3>Attention</h3>
     <ul>
         [% IF ( has_modifications ) %]
@@ -144,8 +144,8 @@
             </li>
         [% END %]
 
-        [% IF ( charges ) %]
-            [% INCLUDE 'blocked-fines.inc' NoIssuesCharge = chargesamount %]
+        [% IF ( charges || account_balance ) %]
+            [% INCLUDE 'blocked-fines.inc' NoIssuesCharge = chargesamount account_balance = account_balance %]
         [% END %]
 
         [% IF ( charges_guarantors_guarantees ) %]

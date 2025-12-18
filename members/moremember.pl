@@ -240,6 +240,11 @@ if ( $patron->has_overdues ) {
 }
 my $issues = $patron->checkouts;
 
+my $account_balance = $patron->account->balance();
+$template->param(
+    account_balance => $account_balance,
+);
+
 my $patron_charge_limits = $patron->is_patron_inside_charge_limits();
 if ( $patron_charge_limits->{noissuescharge}->{charge} > 0 ) {
     $template->param(
