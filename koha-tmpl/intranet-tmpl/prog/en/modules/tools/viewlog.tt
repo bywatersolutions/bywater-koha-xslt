@@ -279,15 +279,20 @@
                                         [% END %]
                                     [% ELSIF ( loopro.module == 'CATALOGUING' ) %]
                                         [% IF ( loopro.info.substr(0, 4) == 'item' ) %]
-                                            Barcode:<span class="barcode">[% loopro.barcode | html %]</span></br>
-                                            <a
-                                                href="/cgi-bin/koha/catalogue/moredetail.pl?item=[% loopro.object | uri %]&amp;biblionumber=[% loopro.biblionumber | uri %]&amp;bi=[% loopro.biblioitemnumber | uri %]#item[% loopro.object | uri %]"
-                                                >Item [% loopro.object | html %]</a
-                                            >
-                                            from
-                                            <a href="/cgi-bin/koha/catalogue/detail.pl?biblionumber=[% loopro.biblionumber | uri %]" title="Display detail for this bibliographic record"
-                                                >Bibliographic record [% loopro.biblionumber | html %]</a
-                                            >
+                                            [% IF loopro.object_found %]
+                                                Barcode:<span class="barcode">[% loopro.barcode | html %]</span></br>
+                                                <a
+                                                    href="/cgi-bin/koha/catalogue/moredetail.pl?item=[% loopro.object | uri %]&amp;biblionumber=[% loopro.biblionumber | uri %]&amp;bi=[% loopro.biblioitemnumber | uri %]#item[% loopro.object | uri %]"
+                                                    >Item [% loopro.object | html %]</a
+                                                >
+                                                from
+                                                <a href="/cgi-bin/koha/catalogue/detail.pl?biblionumber=[% loopro.biblionumber | uri %]" title="Display detail for this bibliographic record"
+                                                    >Bibliographic record [% loopro.biblionumber | html %]</a
+                                                >
+                                            [% ELSE %]
+                                                Itemnumber:<span class="itemnumber">[% loopro.object %]</span></br>
+                                                Item deleted
+                                            [% END %]
                                         [% ELSIF ( loopro.info.substr(0, 6) == 'biblio' ) %]
                                             <a href="/cgi-bin/koha/catalogue/detail.pl?biblionumber=[% loopro.object | uri %]" title="Display detail for this bibliographic record">Bibliographic record [% loopro.object | html %]</a>
                                         [% ELSE %]
